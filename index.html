@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOCALOID FINDER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>VOCALOID <span class="accent">FINDER</span></h1>
+    <p class="subtitle">キーワードを選んで、あなたに合うボカロを見つけよう</p>
+  </header>
+
+  <main>
+    <section class="filter-section">
+      <div class="filter-header">
+        <h2>Keywords</h2>
+        <button id="reset-btn" class="reset-btn">All Clear</button>
+      </div>
+      <p class="filter-hint">気になるキーワードを選んで検索してみよう</p>
+
+      <div class="category exclusive" data-category="季節">
+        <h3>季節</h3>
+        <div class="tags">
+          <button class="tag-btn" data-tag="春">春</button>
+          <button class="tag-btn" data-tag="夏">夏</button>
+          <button class="tag-btn" data-tag="秋">秋</button>
+          <button class="tag-btn" data-tag="冬">冬</button>
+        </div>
+      </div>
+
+      <div class="category exclusive" data-category="天気">
+        <h3>天気</h3>
+        <div class="tags">
+          <button class="tag-btn" data-tag="晴れ">晴れ</button>
+          <button class="tag-btn" data-tag="雨">雨</button>
+          <button class="tag-btn" data-tag="曇り">曇り</button>
+          <button class="tag-btn" data-tag="雪">雪</button>
+        </div>
+      </div>
+
+      <div class="category exclusive" data-category="テンポ">
+        <h3>テンポ</h3>
+        <div class="tags">
+          <button class="tag-btn" data-tag="スロー">スロー</button>
+          <button class="tag-btn" data-tag="ミディアム">ミディアム</button>
+          <button class="tag-btn" data-tag="アップテンポ">アップテンポ</button>
+        </div>
+      </div>
+
+      <div class="category exclusive" data-category="曲調">
+        <h3>曲調</h3>
+        <div class="tags">
+          <button class="tag-btn" data-tag="明るい">明るい</button>
+          <button class="tag-btn" data-tag="切ない">切ない</button>
+          <button class="tag-btn" data-tag="かっこいい">かっこいい</button>
+          <button class="tag-btn" data-tag="穏やか">穏やか</button>
+        </div>
+      </div>
+
+      <div class="category multi" data-category="歌声">
+        <h3>歌声</h3>
+        <div class="tags">
+          <button class="tag-btn" data-tag="初音ミク">初音ミク</button>
+          <button class="tag-btn" data-tag="GUMI">GUMI</button>
+          <button class="tag-btn" data-tag="鏡音リン">鏡音リン</button>
+          <button class="tag-btn" data-tag="鏡音レン">鏡音レン</button>
+        </div>
+      </div>
+
+      <div class="category multi" data-category="気分">
+        <h3>気分</h3>
+        <div class="tags">
+          <button class="tag-btn" data-tag="作業用">作業用</button>
+          <button class="tag-btn" data-tag="ドライブ">ドライブ</button>
+          <button class="tag-btn" data-tag="寝る前">寝る前</button>
+          <button class="tag-btn" data-tag="通学通勤">通学通勤</button>
+        </div>
+      </div>
+
+      <div class="category multi" data-category="感情">
+        <h3>感情</h3>
+        <div class="tags">
+          <button class="tag-btn" data-tag="泣きたい">泣きたい</button>
+          <button class="tag-btn" data-tag="元気出したい">元気出したい</button>
+          <button class="tag-btn" data-tag="恋してる">恋してる</button>
+          <button class="tag-btn" data-tag="懐かしい">懐かしい</button>
+        </div>
+      </div>
+
+      <div class="category multi" data-category="ジャンル">
+        <h3>ジャンル</h3>
+        <div class="tags">
+          <button class="tag-btn" data-tag="ロック">ロック</button>
+          <button class="tag-btn" data-tag="エレクトロ">エレクトロ</button>
+          <button class="tag-btn" data-tag="バラード">バラード</button>
+          <button class="tag-btn" data-tag="ポップ">ポップ</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="search-btn-wrapper">
+      <button id="search-btn" class="search-btn">検索</button>
+    </div>
+
+    <section class="results-section">
+      <h2>Results <span id="result-count" class="result-count"></span></h2>
+      <div id="song-list" class="song-list"></div>
+    </section>
+
+    <div class="add-song-wrapper">
+      <button id="open-modal-btn" class="add-song-btn">+ 曲を追加する</button>
+    </div>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>曲を追加</h2>
+        <button id="close-modal-btn" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>曲名 <span class="required">*</span></label>
+          <input type="text" id="add-title" placeholder="例: メルト">
+        </div>
+        <div class="form-group">
+          <label>アーティスト</label>
+          <input type="text" id="add-artist" placeholder="例: ryo (supercell)">
+        </div>
+        <div class="form-group">
+          <label>YouTube URL <span class="required">*</span></label>
+          <input type="text" id="add-youtube" placeholder="https://www.youtube.com/watch?v=...">
+        </div>
+        <div class="form-group">
+          <label>タグを選択</label>
+
+          <div class="modal-category exclusive" data-category="季節">
+            <span class="modal-cat-label">季節</span>
+            <div class="modal-tags">
+              <button class="modal-tag-btn" data-tag="春">春</button>
+              <button class="modal-tag-btn" data-tag="夏">夏</button>
+              <button class="modal-tag-btn" data-tag="秋">秋</button>
+              <button class="modal-tag-btn" data-tag="冬">冬</button>
+            </div>
+          </div>
+          <div class="modal-category exclusive" data-category="天気">
+            <span class="modal-cat-label">天気</span>
+            <div class="modal-tags">
+              <button class="modal-tag-btn" data-tag="晴れ">晴れ</button>
+              <button class="modal-tag-btn" data-tag="雨">雨</button>
+              <button class="modal-tag-btn" data-tag="曇り">曇り</button>
+              <button class="modal-tag-btn" data-tag="雪">雪</button>
+            </div>
+          </div>
+          <div class="modal-category exclusive" data-category="テンポ">
+            <span class="modal-cat-label">テンポ</span>
+            <div class="modal-tags">
+              <button class="modal-tag-btn" data-tag="スロー">スロー</button>
+              <button class="modal-tag-btn" data-tag="ミディアム">ミディアム</button>
+              <button class="modal-tag-btn" data-tag="アップテンポ">アップテンポ</button>
+            </div>
+          </div>
+          <div class="modal-category exclusive" data-category="曲調">
+            <span class="modal-cat-label">曲調</span>
+            <div class="modal-tags">
+              <button class="modal-tag-btn" data-tag="明るい">明るい</button>
+              <button class="modal-tag-btn" data-tag="切ない">切ない</button>
+              <button class="modal-tag-btn" data-tag="かっこいい">かっこいい</button>
+              <button class="modal-tag-btn" data-tag="穏やか">穏やか</button>
+            </div>
+          </div>
+          <div class="modal-category multi" data-category="歌声">
+            <span class="modal-cat-label">歌声</span>
+            <div class="modal-tags">
+              <button class="modal-tag-btn" data-tag="初音ミク">初音ミク</button>
+              <button class="modal-tag-btn" data-tag="GUMI">GUMI</button>
+              <button class="modal-tag-btn" data-tag="鏡音リン">鏡音リン</button>
+              <button class="modal-tag-btn" data-tag="鏡音レン">鏡音レン</button>
+            </div>
+          </div>
+          <div class="modal-category multi" data-category="気分">
+            <span class="modal-cat-label">気分</span>
+            <div class="modal-tags">
+              <button class="modal-tag-btn" data-tag="作業用">作業用</button>
+              <button class="modal-tag-btn" data-tag="ドライブ">ドライブ</button>
+              <button class="modal-tag-btn" data-tag="寝る前">寝る前</button>
+              <button class="modal-tag-btn" data-tag="通学通勤">通学通勤</button>
+            </div>
+          </div>
+          <div class="modal-category multi" data-category="感情">
+            <span class="modal-cat-label">感情</span>
+            <div class="modal-tags">
+              <button class="modal-tag-btn" data-tag="泣きたい">泣きたい</button>
+              <button class="modal-tag-btn" data-tag="元気出したい">元気出したい</button>
+              <button class="modal-tag-btn" data-tag="恋してる">恋してる</button>
+              <button class="modal-tag-btn" data-tag="懐かしい">懐かしい</button>
+            </div>
+          </div>
+          <div class="modal-category multi" data-category="ジャンル">
+            <span class="modal-cat-label">ジャンル</span>
+            <div class="modal-tags">
+              <button class="modal-tag-btn" data-tag="ロック">ロック</button>
+              <button class="modal-tag-btn" data-tag="エレクトロ">エレクトロ</button>
+              <button class="modal-tag-btn" data-tag="バラード">バラード</button>
+              <button class="modal-tag-btn" data-tag="ポップ">ポップ</button>
+            </div>
+          </div>
+        </div>
+        <div id="modal-message" class="modal-message"></div>
+        <button id="submit-song-btn" class="submit-btn">追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="songs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
